@@ -1,0 +1,17 @@
+version: '3.3'
+services:
+  <nombre-contenedor>:
+    image: mysql:8.0.33
+    container_name: <nombre-contenedor>
+    env_file:
+      - .env
+    ports:
+      - "6033:3306"
+    volumes:
+      - ./data/db:/var/lib/mysql
+
+
+networks:
+  servicios-db:
+    external:
+      name: servicios-db

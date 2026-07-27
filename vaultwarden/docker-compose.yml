@@ -1,0 +1,30 @@
+services:
+  nginxpm:
+    image: nginx:1.25.2-alpine
+    container_name: nginxpm
+    environment:
+      TZ: America/Argentina/Buenos_Aires
+      DISABLE_IPV6: 'true'
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./ssl:/certs
+    ports:
+      - '443:443'
+    restart: unless-stopped
+  
+  vaultwarden:
+    image: vaultwarden/server:1.29.2
+    container_name: vaultwarden
+    environment:
+      TZ: America/Argentina/Buenos_Aires
+      DOMAIN: 'https://vault.dominio.com/' #cambiar
+    env_file:
+    - .env
+    volumes:
+      - ./data:/data
+    restart: unless-stopped
+
+networks:
+  default:
+    external: true
+    name: vaultwarden_network

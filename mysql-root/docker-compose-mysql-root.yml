@@ -1,0 +1,28 @@
+# 2023-09-08 - mysql accesible con root desde cualquier lado
+# Ejecutar borrando volumen previo: 
+## (docker volume rm vol-mysql-root || true) && docker volume create vol-mysql-root && docker-compose -f docker-compose-mysql-root.yml up -d
+# Detener: 
+## docker-compose -f docker-compose-mysql-root.yml down
+version: "3.9"
+services:
+  mysql-root:
+    image: "mysql:8.1.0"
+    # NOTE: use of "mysql_native_password" is not recommended: https://dev.mysql.com/doc/refman/8.0/en/upgrading-from-previous-series.html#upgrade-caching-sha2-password
+    # (not intended to be a production configuration)
+    command: --default-authentication-plugin=mysql_native_password
+    container_name: mysql-root
+    restart: always
+    ports:
+      - "33309:3306"
+    volumes:
+      - vol-mysql-root:/var/lib/mysql
+    environment:
+      MYSQL_ROOT_HOST: "%"
+      MYSQL_ROOT_PASSWORD: XXXXX
+      MYSQL_DATABASE: testdb
+      MYSQL_USER: testuser
+      MYSQL_PASSWORD: testpass
+
+volumes:
+  vol-mysql-root:
+    external: true
